@@ -379,7 +379,8 @@ function registerIpc() {
   // wanted, else in Windows Explorer. Answers which one it used.
   handle("shell:show", async (_e, target, { select = false } = {}) => {
     const me = prefs.useMoonExplorer ? await moonExplorer.find() : null;
-    if (me && (await moonExplorer.show(me.exe, target))) return "moon-explorer";
+    if (me && (await moonExplorer.show(me.exe, target, { select, native: me.native })))
+      return "moon-explorer";
     if (select) shell.showItemInFolder(target);
     else {
       const err = await shell.openPath(target);

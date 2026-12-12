@@ -101,7 +101,9 @@ export function SettingsDialog({
               files and new archives in it
               {info.moonExplorer.picker
                 ? ", and uses its Open, Save and folder dialogs."
-                : ". Update it to 0.3.0 or later to use its Open and Save dialogs too."}
+                : info.moonExplorer.native
+                  ? "; the Open and Save dialogs are the Windows ones."
+                  : ". Update it to 0.3.0 or later to use its Open and Save dialogs too."}
             </>
           ) : (
             <>

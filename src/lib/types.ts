@@ -114,8 +114,10 @@ export interface AppInfo {
 export interface MoonExplorerInfo {
   exe: string;
   version: string | null;
-  /** It has its own Open/Save dialog (0.3.0 and later). */
+  /** It has its own Open/Save dialog (the Electron one, 0.3.0 and later). */
   picker: boolean;
+  /** The native Moon Explorer (0.4.0 and later). */
+  native?: boolean;
 }
 
 /** An error from the engine: code is ENEEDPASS, EBADPASS, ENOTARCHIVE, ECANCELLED, E7ZIP, … */

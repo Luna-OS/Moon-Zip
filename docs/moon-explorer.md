@@ -12,21 +12,20 @@ wherever it would otherwise use Windows Explorer:
 | **Browse…** for where to save a new archive | Moon Explorer's Save dialog (asks before replacing) | The Windows dialog |
 | **Add → Files…** | The Windows dialog (it picks several files at once; Moon Explorer's dialog picks one) | The Windows dialog |
 
-The dialogs need Moon Explorer 0.3.0 or later (its Open/Save dialog, Moon-Explorer's
-`docs/picker.md`); with an older one, Moon Zip still shows files in it and keeps the Windows
-dialogs.
-
-**Settings** has two switches:
-
-- **Use Moon Explorer instead of Windows Explorer** (on by default; greyed out while Moon Explorer
-  isn't installed). Off means Windows Explorer and the Windows dialogs, even with Moon Explorer.
-- **Show the files after extracting** (on by default): the folder with the extracted files opens
-  when extracting is done, after the right-click menu's **Extract here** and **Extract to new
-  folder** too. The Extract dialog's own checkbox starts from this setting.
+The dialogs need the Electron Moon Explorer 0.3.0–0.3.x (its Open/Save dialog). The native Moon
+Explorer (0.4.0 and later) has no dialog mode, so with it Moon Zip shows files in it and keeps the
+Windows dialogs, as it does with an Electron one older than 0.3.0.
 
 ## How Moon Zip finds it
 
-`electron/moon-explorer.cjs` looks, in this order, at:
+`electron/moon-explorer.cjs` looks first for the native Moon Explorer (0.4.0 and later):
+
+1. `current\moon-explorer.exe` in the folder Velopack recorded as `InstallLocation` under
+   `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\moon-explorer`;
+2. `%LOCALAPPDATA%\moon-explorer\current\moon-explorer.exe`, its default folder.
+
+Its version comes from the `sq.version` file Velopack keeps beside it. Without it, Moon Zip looks
+for the Electron Moon Explorer (0.3.x and older), in this order, at:
 
 1. the folder Moon Explorer's installer recorded: `InstallLocation` under
    `HKCU\Software\74cedd07-97eb-5d75-a049-4f2e38bde0fe` (a per-user install) or the same key in
@@ -35,10 +34,11 @@ dialogs.
 2. `%LOCALAPPDATA%\Programs\Moon Explorer\Moon Explorer.exe`, the default per-user folder;
 3. `%ProgramFiles%\Moon Explorer\Moon Explorer.exe`.
 
-The version comes from Moon Explorer's own `package.json` inside its `resources\app.asar`. It is
+The Electron one's version comes from its own `package.json` inside its `resources\app.asar`. It is
 looked up each time, so installing or removing Moon Explorer takes effect without restarting
 Moon Zip. A portable Moon Explorer (from the ZIP) isn't found.
 
 Moon Zip starts Moon Explorer with the folder (`"Moon Explorer.exe" "C:\…\Photos"`, a new tab) or a
-file (its folder, with the file selected), and for the dialogs with `--open-dialog`,
+file (its folder, with the file selected; the native one gets Explorer's `/select,<file>`), and for
+the Electron one's dialogs with `--open-dialog`,
 `--save-dialog` or `--pick-folder` and `--result <temp file>`, then reads the chosen path back.
